@@ -3,48 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Candi Borobudur — Mandala Batu di Jantung Jawa</title>
-  <meta name="description" content="Pengalaman imersif menjelajahi Candi Borobudur — mahakarya abad ke-9, monumen Buddha terbesar di dunia, dari Kamadhatu hingga Stupa Induk.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Cpath d='M16 6l7 9h-14z' fill='%23d8b878'/%3E%3Crect x='6' y='17' width='20' height='3' fill='%23d8b878'/%3E%3Crect x='4' y='22' width='24' height='3' fill='%23d8b878'/%3E%3C/svg%3E">
+  <title>Universitas Pertamina — Energizing Future Leaders</title>
+  <meta name="description" content="Situs konsep Universitas Pertamina — perguruan tinggi yang didirikan PT Pertamina (Persero): 6 fakultas, 18 program studi, di jantung Jakarta. Energi baru untuk Indonesia.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070a10'/%3E%3Cpath d='M6 22L14 8l4 7z' fill='%230aa4e8'/%3E%3Cpath d='M12 24l6-10 4 6z' fill='%2300c07a'/%3E%3Cpath d='M19 24l4-6 3 6z' fill='%23ff3b3b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-theme="dark">
 
   <!-- ═══ PRELOADER ═══ -->
   <div id="preloader" aria-hidden="true">
     <div class="pre-center">
+      <div class="pre-logo" aria-hidden="true">
+        <span class="tri tri-b"></span><span class="tri tri-g"></span><span class="tri tri-r"></span>
+      </div>
       <div class="pre-num" id="pre-num">000</div>
       <div class="pre-bar"><i id="pre-bar"></i></div>
-      <div class="pre-label">MEMBANGUN MANDALA — MOHON TUNGGU</div>
+      <div class="pre-label">MENYALAKAN ENERGI — UNIVERSITAS PERTAMINA</div>
     </div>
   </div>
 
-  <!-- ═══ LATAR 3D ═══ -->
+  <!-- ═══ LATAR ENERGI 3D ═══ -->
   <canvas id="scene" aria-hidden="true"></canvas>
-  <div class="mist" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- ═══ HUD SUDUT ═══ -->
-  <header class="hud" aria-label="Navigasi">
+  <!-- ═══ HUD / NAVIGASI ═══ -->
+  <header class="hud" aria-label="Navigasi utama">
     <div class="hud-tl">
-      <a href="#hero" class="wordmark" data-hover>BOROBUDUR<span>°</span></a>
+      <a href="#hero" class="wordmark" data-hover>
+        <span class="wm-flame" aria-hidden="true"><i></i><i></i><i></i></span>
+        UNIVERSITAS&nbsp;PERTAMINA
+      </a>
     </div>
-    <nav class="hud-tr">
-      <a href="#kamadhatu" data-hover>RANAH</a>
-      <a href="#angka" data-hover>ANGKA</a>
-      <a href="#akhir" data-hover>PENUTUP</a>
+    <nav class="hud-tr" aria-label="Menu">
+      <a href="#tentang" data-hover>TENTANG</a>
+      <a href="#fakultas" data-hover>FAKULTAS</a>
+      <a href="#kampus" data-hover>KAMPUS</a>
+      <a href="#pmb" class="nav-cta" data-hover>DAFTAR&nbsp;→</a>
     </nav>
-    <div class="hud-bl">
-      7°36′29″ S — 110°12′14″ E<br>
-      MAGELANG · JAWA TENGAH
+    <div class="hud-bl" aria-hidden="true">
+      6°13′18″ S — 106°46′44″ E<br>
+      SIMPRUG · JAKARTA SELATAN
     </div>
-    <div class="hud-br">
-      <span class="sec-count"><span id="sec-index">00</span>&nbsp;/&nbsp;07</span>
+    <div class="hud-br" aria-hidden="true">
+      <span class="sec-count"><span id="sec-index">00</span>&nbsp;/&nbsp;08</span>
       <span class="progress"><i id="progress"></i></span>
     </div>
   </header>
 
-  <!-- ═══ KURSOR ═══ -->
+  <!-- ═══ KURSOR KUSTOM ═══ -->
   <div class="cursor-dot" id="cur-dot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cur-ring" aria-hidden="true"></div>
 
@@ -52,128 +62,250 @@
   <div id="smooth">
     <main>
 
-      <section class="panel hero" id="hero" data-focus="all">
+      <!-- 01 · HERO -->
+      <section class="panel hero" id="hero" data-mode="core">
         <div class="hero-inner">
-          <p class="kicker reveal">MAHAKARYA ABAD KE-9 — WANGSA SYAILENDRA</p>
-          <h1 class="hero-title" aria-label="Candi Borobudur">
-            <span class="ln"><i>CANDI</i></span>
-            <span class="ln"><i>BOROBUDUR</i></span>
+          <p class="kicker reveal">DIDIRIKAN PT PERTAMINA (PERSERO) — JAKARTA · EST. 2016</p>
+          <h1 class="hero-title" aria-label="Energi Masa Depan">
+            <span class="ln"><i>ENERGI</i></span>
+            <span class="ln"><i>MASA&nbsp;DEPAN<b class="dot-r">.</b></i></span>
           </h1>
           <p class="hero-sub reveal" style="--d:.15s">
-            Monumen Buddha terbesar di dunia. Sebuah mandala raksasa dari
-            dua juta batu andesit, menjulang sunyi di jantung Pulau Jawa.
+            Universitas Pertamina mendidik pemimpin masa depan di bidang
+            energi, sains, teknologi, dan bisnis — dari jantung ibu kota,
+            untuk Indonesia dan dunia.
           </p>
+          <div class="hero-cta reveal" style="--d:.25s">
+            <a class="btn btn-solid" href="#pmb" data-hover>MULAI PERJALANANMU</a>
+            <a class="btn btn-ghost" href="#fakultas" data-hover>JELAJAHI FAKULTAS</a>
+          </div>
         </div>
-        <div class="hero-foot reveal" style="--d:.3s">
-          <span class="scroll-hint">GULIR UNTUK MENDAKI</span>
+        <div class="hero-foot reveal" style="--d:.35s">
+          <span class="scroll-hint">GULIR UNTUK MENJELAJAH</span>
           <span class="scroll-line" aria-hidden="true"></span>
         </div>
       </section>
 
-      <section class="panel" id="intro" data-focus="all">
-        <div class="block">
-          <p class="kicker reveal">01 — PENDAHULUAN</p>
-          <h2 class="reveal" style="--d:.08s">GUNUNG YANG DIBANGUN TANGAN MANUSIA</h2>
-          <p class="body reveal" style="--d:.16s">
-            Didirikan sekitar tahun 780–840 Masehi tanpa semen dan tanpa
-            perekat, Borobudur disusun dari sekitar dua juta blok andesit
-            yang saling mengunci. Denahnya membentuk mandala — peta kosmos
-            dalam ajaran Buddha — yang membimbing peziarah mendaki dari
-            dunia hasrat menuju pembebasan.
-          </p>
-          <span class="rule reveal" style="--d:.24s" aria-hidden="true"></span>
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>ENERGIZING FUTURE LEADERS&ensp;✦&ensp;UNIVERSITAS PERTAMINA&ensp;✦&ensp;6 FAKULTAS&ensp;✦&ensp;18 PROGRAM STUDI&ensp;✦&ensp;JAKARTA&ensp;✦&ensp;</span>
+          <span>ENERGIZING FUTURE LEADERS&ensp;✦&ensp;UNIVERSITAS PERTAMINA&ensp;✦&ensp;6 FAKULTAS&ensp;✦&ensp;18 PROGRAM STUDI&ensp;✦&ensp;JAKARTA&ensp;✦&ensp;</span>
         </div>
-      </section>
+      </div>
 
-      <section class="panel right" id="kamadhatu" data-focus="0">
+      <!-- 02 · TENTANG -->
+      <section class="panel" id="tentang" data-mode="wave">
         <div class="block">
-          <p class="kicker reveal">02 — RANAH PERTAMA</p>
-          <h2 class="reveal" style="--d:.08s">KAMADHATU</h2>
-          <p class="sub reveal" style="--d:.12s">Ranah Nafsu</p>
+          <p class="kicker reveal">01 — TENTANG KAMI</p>
+          <h2 class="statement reveal" style="--d:.08s">
+            LAHIR DARI <em>ENERGI</em>,<br>
+            DIBESARKAN UNTUK<br>
+            <em>MELAMPAUINYA.</em>
+          </h2>
           <p class="body reveal" style="--d:.18s">
-            Kaki candi melambangkan dunia manusia yang masih terbelenggu
-            hasrat. Di baliknya tersembunyi 160 panel relief
-            Karmawibhangga tentang hukum sebab-akibat — sebagian besar
-            kini tertutup selasar batu penyangga, tak terlihat mata.
+            Didirikan pada 2016 oleh PT Pertamina (Persero) melalui Yayasan
+            Pertamina, Universitas Pertamina hadir sebagai perguruan tinggi
+            berkelas dunia di bidang bisnis dan teknologi energi. Kami percaya
+            energi bukan sekadar minyak dan gas — energi adalah manusia,
+            gagasan, dan keberanian untuk mengubah masa depan.
           </p>
-          <span class="rule reveal" style="--d:.26s" aria-hidden="true"></span>
+          <span class="rule reveal" style="--d:.28s" aria-hidden="true"></span>
         </div>
       </section>
 
-      <section class="panel" id="rupadhatu" data-focus="1">
-        <div class="block">
-          <p class="kicker reveal">03 — RANAH KEDUA</p>
-          <h2 class="reveal" style="--d:.08s">RUPADHATU</h2>
-          <p class="sub reveal" style="--d:.12s">Ranah Rupa</p>
-          <p class="body reveal" style="--d:.18s">
-            Lima teras persegi berpagar langkan. Di sepanjang lorongnya
-            terukir ribuan panel relief — Lalitavistara, Jataka, hingga
-            Gandawyuha — sementara 432 arca Buddha bersemayam di
-            relung-relung terbuka. Peziarah berjalan pradaksina, mengitari
-            candi searah jarum jam, hampir lima kilometer jauhnya.
-          </p>
-          <span class="rule reveal" style="--d:.26s" aria-hidden="true"></span>
-        </div>
-      </section>
-
-      <section class="panel right" id="arupadhatu" data-focus="2">
-        <div class="block">
-          <p class="kicker reveal">04 — RANAH KETIGA</p>
-          <h2 class="reveal" style="--d:.08s">ARUPADHATU</h2>
-          <p class="sub reveal" style="--d:.12s">Ranah Tanpa Rupa</p>
-          <p class="body reveal" style="--d:.18s">
-            Tiga pelataran melingkar tanpa relief, tanpa hiasan. Hanya 72
-            stupa berterawang berbentuk lonceng, masing-masing menaungi
-            arca Buddha yang samar terlihat dari celah-celahnya — ambang
-            antara rupa dan ketiadaan.
-          </p>
-          <span class="rule reveal" style="--d:.26s" aria-hidden="true"></span>
-        </div>
-      </section>
-
-      <section class="panel" id="stupa" data-focus="3">
-        <div class="block">
-          <p class="kicker reveal">05 — PUNCAK</p>
-          <h2 class="reveal" style="--d:.08s">SANG STUPA INDUK</h2>
-          <p class="body reveal" style="--d:.16s">
-            Di titik tertinggi, stupa raksasa berdiameter hampir sepuluh
-            meter berdiri kosong dan membisu. Kekosongan itulah pesannya:
-            <em>śūnyatā</em> — kesempurnaan tertinggi yang tak lagi
-            membutuhkan bentuk.
-          </p>
-          <span class="rule reveal" style="--d:.24s" aria-hidden="true"></span>
-        </div>
-      </section>
-
-      <section class="panel wide" id="angka" data-focus="all">
+      <!-- 03 · ANGKA -->
+      <section class="panel wide" id="angka" data-mode="wave">
         <div class="block-wide">
-          <p class="kicker reveal">06 — DALAM ANGKA</p>
+          <p class="kicker reveal">02 — DALAM ANGKA</p>
           <ul class="stats">
-            <li class="reveal" style="--d:.05s"><b>2.672</b><span>PANEL RELIEF</span></li>
-            <li class="reveal" style="--d:.10s"><b>504</b><span>ARCA BUDDHA</span></li>
-            <li class="reveal" style="--d:.15s"><b>72</b><span>STUPA TERAWANG</span></li>
-            <li class="reveal" style="--d:.20s"><b>123<i>m</i></b><span>PANJANG SISI ALAS</span></li>
-            <li class="reveal" style="--d:.25s"><b>35<i>m</i></b><span>TINGGI SAAT INI</span></li>
-            <li class="reveal" style="--d:.30s"><b>±2<i>jt</i></b><span>BLOK BATU ANDESIT</span></li>
+            <li class="reveal" style="--d:.05s"><b data-count="6">0</b><span>FAKULTAS</span></li>
+            <li class="reveal" style="--d:.10s"><b data-count="18">0</b><span>PROGRAM STUDI</span></li>
+            <li class="reveal" style="--d:.15s"><b data-count="2016">0</b><span>TAHUN BERDIRI</span></li>
+            <li class="reveal" style="--d:.20s"><b data-count="100" data-suffix="+">0</b><span>MITRA INDUSTRI &amp; GLOBAL</span></li>
           </ul>
         </div>
       </section>
 
-      <footer class="panel footer" id="akhir" data-focus="all">
-        <div class="footer-inner">
-          <p class="kicker reveal">07 — PENUTUP</p>
-          <p class="footer-big reveal" style="--d:.08s">NAIK,<br>LALU HENING.</p>
-          <p class="body reveal" style="--d:.16s">
-            Penghormatan digital untuk mahakarya Nusantara.
-            Situs Warisan Dunia UNESCO sejak 1991.
+      <!-- 04 · FAKULTAS -->
+      <section class="panel tall" id="fakultas" data-mode="grid">
+        <div class="block-wide">
+          <p class="kicker reveal">03 — ENAM FAKULTAS, SATU ENERGI</p>
+          <h2 class="reveal" style="--d:.08s">FAKULTAS &amp; PROGRAM STUDI</h2>
+
+          <ul class="fac-list" id="fac-list">
+            <li class="fac reveal" style="--d:.05s">
+              <button class="fac-head" data-hover aria-expanded="false">
+                <span class="fac-no">01</span>
+                <span class="fac-name">Teknologi Eksplorasi<br>&amp; Produksi</span>
+                <span class="fac-ico" aria-hidden="true">+</span>
+              </button>
+              <div class="fac-body">
+                <p class="fac-desc">Menembus perut bumi — dari pemetaan cekungan hingga pengangkatan hidrokarbon dan energi panas bumi.</p>
+                <div class="fac-tags">
+                  <span>TEKNIK PERMINYAKAN</span><span>TEKNIK GEOLOGI</span><span>TEKNIK GEOFISIKA</span>
+                </div>
+              </div>
+            </li>
+            <li class="fac reveal" style="--d:.10s">
+              <button class="fac-head" data-hover aria-expanded="false">
+                <span class="fac-no">02</span>
+                <span class="fac-name">Teknologi Industri</span>
+                <span class="fac-ico" aria-hidden="true">+</span>
+              </button>
+              <div class="fac-body">
+                <p class="fac-desc">Mesin, molekul, elektron, dan rantai pasok — rekayasa yang menggerakkan industri energi dari hulu ke hilir.</p>
+                <div class="fac-tags">
+                  <span>TEKNIK KIMIA</span><span>TEKNIK MESIN</span><span>TEKNIK ELEKTRO</span><span>TEKNIK LOGISTIK</span>
+                </div>
+              </div>
+            </li>
+            <li class="fac reveal" style="--d:.15s">
+              <button class="fac-head" data-hover aria-expanded="false">
+                <span class="fac-no">03</span>
+                <span class="fac-name">Perencanaan<br>Infrastruktur</span>
+                <span class="fac-ico" aria-hidden="true">+</span>
+              </button>
+              <div class="fac-body">
+                <p class="fac-desc">Membangun fondasi peradaban yang tangguh dan berkelanjutan — infrastruktur untuk transisi energi.</p>
+                <div class="fac-tags">
+                  <span>TEKNIK SIPIL</span><span>TEKNIK LINGKUNGAN</span>
+                </div>
+              </div>
+            </li>
+            <li class="fac reveal" style="--d:.20s">
+              <button class="fac-head" data-hover aria-expanded="false">
+                <span class="fac-no">04</span>
+                <span class="fac-name">Sains &amp;<br>Ilmu Komputer</span>
+                <span class="fac-ico" aria-hidden="true">+</span>
+              </button>
+              <div class="fac-body">
+                <p class="fac-desc">Dari materi baru hingga kecerdasan buatan — sains fundamental dan komputasi untuk era energi cerdas.</p>
+                <div class="fac-tags">
+                  <span>KIMIA</span><span>ILMU KOMPUTER</span>
+                </div>
+              </div>
+            </li>
+            <li class="fac reveal" style="--d:.25s">
+              <button class="fac-head" data-hover aria-expanded="false">
+                <span class="fac-no">05</span>
+                <span class="fac-name">Ekonomi &amp; Bisnis</span>
+                <span class="fac-ico" aria-hidden="true">+</span>
+              </button>
+              <div class="fac-body">
+                <p class="fac-desc">Memimpin bisnis energi global — strategi, pasar, dan ekonomi di tengah transisi menuju energi bersih.</p>
+                <div class="fac-tags">
+                  <span>MANAJEMEN</span><span>EKONOMI</span>
+                </div>
+              </div>
+            </li>
+            <li class="fac reveal" style="--d:.30s">
+              <button class="fac-head" data-hover aria-expanded="false">
+                <span class="fac-no">06</span>
+                <span class="fac-name">Komunikasi &amp;<br>Diplomasi</span>
+                <span class="fac-ico" aria-hidden="true">+</span>
+              </button>
+              <div class="fac-body">
+                <p class="fac-desc">Energi juga soal narasi dan negosiasi — diplomasi energi dan komunikasi strategis lintas bangsa.</p>
+                <div class="fac-tags">
+                  <span>KOMUNIKASI</span><span>HUBUNGAN INTERNASIONAL</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 05 · MENGAPA UPER -->
+      <section class="panel tall" id="mengapa" data-mode="orbit">
+        <div class="block-wide">
+          <p class="kicker reveal">04 — MENGAPA UNIVERSITAS PERTAMINA</p>
+          <h2 class="reveal" style="--d:.08s">BAHAN BAKAR<br>KARIERMU</h2>
+          <div class="why-grid">
+            <article class="why-card reveal" style="--d:.05s" data-hover>
+              <span class="why-no">A</span>
+              <h3>EKOSISTEM PERTAMINA</h3>
+              <p>Terhubung langsung dengan salah satu perusahaan energi terbesar di Asia Tenggara — magang, riset bersama, dan jalur karier di ekosistem Pertamina Group.</p>
+            </article>
+            <article class="why-card reveal" style="--d:.12s" data-hover>
+              <span class="why-no">B</span>
+              <h3>DOSEN &amp; PRAKTISI</h3>
+              <p>Belajar dari akademisi dan praktisi industri yang mengerjakan persoalan energi sungguhan — bukan sekadar teori di atas kertas.</p>
+            </article>
+            <article class="why-card reveal" style="--d:.19s" data-hover>
+              <span class="why-no">C</span>
+              <h3>RISET TRANSISI ENERGI</h3>
+              <p>Dari energi terbarukan hingga penangkapan karbon — riset yang menjawab tantangan terbesar abad ini: masa depan energi yang bersih.</p>
+            </article>
+            <article class="why-card reveal" style="--d:.26s" data-hover>
+              <span class="why-no">D</span>
+              <h3>JANTUNG JAKARTA</h3>
+              <p>Kampus di kawasan Simprug, Jakarta Selatan — dekat pusat bisnis, pemerintahan, dan kantor pusat industri energi nasional.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · KAMPUS -->
+      <section class="panel right" id="kampus" data-mode="city">
+        <div class="block">
+          <p class="kicker reveal">05 — KAMPUS</p>
+          <h2 class="reveal" style="--d:.08s">SIMPRUG,<br>JAKARTA SELATAN</h2>
+          <p class="body reveal" style="--d:.18s">
+            Berdiri di kawasan Simprug, Kebayoran Lama — laboratorium terpadu,
+            perpustakaan, ruang kolaborasi, dan komunitas mahasiswa dari seluruh
+            penjuru Indonesia. Kota adalah kampus keduamu.
           </p>
-          <nav class="footer-nav reveal" style="--d:.24s">
-            <a href="#hero" data-hover>KEMBALI KE AWAL ↑</a>
-            <a href="#kamadhatu" data-hover>RANAH</a>
-            <a href="#angka" data-hover>ANGKA</a>
-          </nav>
-          <p class="colophon reveal" style="--d:.3s">
-            © 2026 — DIRANCANG &amp; DIBANGUN DENGAN HTML, CSS, JS MURNI · TANPA PUSTAKA EKSTERNAL
+          <p class="mono-note reveal" style="--d:.26s">
+            JL. TEUKU NYAK ARIEF · SIMPRUG · KEBAYORAN LAMA<br>
+            JAKARTA SELATAN 12220 · INDONESIA
+          </p>
+          <span class="rule reveal" style="--d:.32s" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- 07 · CTA PMB -->
+      <section class="panel center" id="pmb" data-mode="flare">
+        <div class="cta-inner">
+          <p class="kicker reveal">06 — PENERIMAAN MAHASISWA BARU</p>
+          <h2 class="cta-big reveal" style="--d:.08s">SIAP<br>MENYALA<b class="dot-r">?</b></h2>
+          <p class="body center-text reveal" style="--d:.18s">
+            Jalur Seleksi Nilai Rapor, Ujian Masuk, dan Prestasi dibuka
+            untuk tahun akademik berikutnya. Jadilah energi baru itu.
+          </p>
+          <div class="hero-cta center-cta reveal" style="--d:.28s">
+            <a class="btn btn-solid btn-big" href="https://pmb.universitaspertamina.ac.id" target="_blank" rel="noopener" data-hover>DAFTAR SEKARANG ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 · FOOTER -->
+      <footer class="panel footer" id="akhir" data-mode="core">
+        <div class="footer-inner">
+          <p class="footer-big reveal">UNIVERSITAS<br>PERTAMINA</p>
+          <div class="footer-cols reveal" style="--d:.12s">
+            <div>
+              <h4>KAMPUS</h4>
+              <p>Jl. Teuku Nyak Arief<br>Simprug, Kebayoran Lama<br>Jakarta Selatan 12220</p>
+            </div>
+            <div>
+              <h4>TAUTAN</h4>
+              <nav class="footer-nav">
+                <a href="#tentang" data-hover>TENTANG</a>
+                <a href="#fakultas" data-hover>FAKULTAS</a>
+                <a href="#kampus" data-hover>KAMPUS</a>
+                <a href="https://universitaspertamina.ac.id" target="_blank" rel="noopener" data-hover>SITUS RESMI ↗</a>
+              </nav>
+            </div>
+            <div>
+              <h4>WAKTU JAKARTA</h4>
+              <p class="clock" id="clock">--:--:-- WIB</p>
+              <a class="to-top" href="#hero" data-hover>KEMBALI KE ATAS ↑</a>
+            </div>
+          </div>
+          <p class="colophon reveal" style="--d:.2s">
+            SITUS KONSEP / TIDAK RESMI — DIBANGUN DENGAN HTML, CSS, JS MURNI ·
+            VISUAL 3D DIGENERATE PROSEDURAL DI CANVAS · © 2026
           </p>
         </div>
       </footer>
@@ -187,6 +319,7 @@
       #smooth{position:static !important;transform:none !important}
       #preloader,#scene,#spacer{display:none !important}
       .reveal,.ln i{opacity:1 !important;transform:none !important}
+      .fac-body{max-height:none !important;opacity:1 !important}
     </style>
   </noscript>
 
