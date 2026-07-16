@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candi Borobudur — Mandala Batu di Jantung Jawa</title>
+  <meta name="description" content="Pengalaman imersif menjelajahi Candi Borobudur — mahakarya abad ke-9, monumen Buddha terbesar di dunia, dari Kamadhatu hingga Stupa Induk.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0908'/%3E%3Cpath d='M16 6l7 9h-14z' fill='%23d8b878'/%3E%3Crect x='6' y='17' width='20' height='3' fill='%23d8b878'/%3E%3Crect x='4' y='22' width='24' height='3' fill='%23d8b878'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ═══ PRELOADER ═══ -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pre-center">
+      <div class="pre-num" id="pre-num">000</div>
+      <div class="pre-bar"><i id="pre-bar"></i></div>
+      <div class="pre-label">MEMBANGUN MANDALA — MOHON TUNGGU</div>
+    </div>
+  </div>
+
+  <!-- ═══ LATAR 3D ═══ -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="mist" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ═══ HUD SUDUT ═══ -->
+  <header class="hud" aria-label="Navigasi">
+    <div class="hud-tl">
+      <a href="#hero" class="wordmark" data-hover>BOROBUDUR<span>°</span></a>
+    </div>
+    <nav class="hud-tr">
+      <a href="#kamadhatu" data-hover>RANAH</a>
+      <a href="#angka" data-hover>ANGKA</a>
+      <a href="#akhir" data-hover>PENUTUP</a>
+    </nav>
+    <div class="hud-bl">
+      7°36′29″ S — 110°12′14″ E<br>
+      MAGELANG · JAWA TENGAH
+    </div>
+    <div class="hud-br">
+      <span class="sec-count"><span id="sec-index">00</span>&nbsp;/&nbsp;07</span>
+      <span class="progress"><i id="progress"></i></span>
+    </div>
+  </header>
+
+  <!-- ═══ KURSOR ═══ -->
+  <div class="cursor-dot" id="cur-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cur-ring" aria-hidden="true"></div>
+
+  <!-- ═══ KONTEN ═══ -->
+  <div id="smooth">
+    <main>
+
+      <section class="panel hero" id="hero" data-focus="all">
+        <div class="hero-inner">
+          <p class="kicker reveal">MAHAKARYA ABAD KE-9 — WANGSA SYAILENDRA</p>
+          <h1 class="hero-title" aria-label="Candi Borobudur">
+            <span class="ln"><i>CANDI</i></span>
+            <span class="ln"><i>BOROBUDUR</i></span>
+          </h1>
+          <p class="hero-sub reveal" style="--d:.15s">
+            Monumen Buddha terbesar di dunia. Sebuah mandala raksasa dari
+            dua juta batu andesit, menjulang sunyi di jantung Pulau Jawa.
+          </p>
+        </div>
+        <div class="hero-foot reveal" style="--d:.3s">
+          <span class="scroll-hint">GULIR UNTUK MENDAKI</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="panel" id="intro" data-focus="all">
+        <div class="block">
+          <p class="kicker reveal">01 — PENDAHULUAN</p>
+          <h2 class="reveal" style="--d:.08s">GUNUNG YANG DIBANGUN TANGAN MANUSIA</h2>
+          <p class="body reveal" style="--d:.16s">
+            Didirikan sekitar tahun 780–840 Masehi tanpa semen dan tanpa
+            perekat, Borobudur disusun dari sekitar dua juta blok andesit
+            yang saling mengunci. Denahnya membentuk mandala — peta kosmos
+            dalam ajaran Buddha — yang membimbing peziarah mendaki dari
+            dunia hasrat menuju pembebasan.
+          </p>
+          <span class="rule reveal" style="--d:.24s" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="panel right" id="kamadhatu" data-focus="0">
+        <div class="block">
+          <p class="kicker reveal">02 — RANAH PERTAMA</p>
+          <h2 class="reveal" style="--d:.08s">KAMADHATU</h2>
+          <p class="sub reveal" style="--d:.12s">Ranah Nafsu</p>
+          <p class="body reveal" style="--d:.18s">
+            Kaki candi melambangkan dunia manusia yang masih terbelenggu
+            hasrat. Di baliknya tersembunyi 160 panel relief
+            Karmawibhangga tentang hukum sebab-akibat — sebagian besar
+            kini tertutup selasar batu penyangga, tak terlihat mata.
+          </p>
+          <span class="rule reveal" style="--d:.26s" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="panel" id="rupadhatu" data-focus="1">
+        <div class="block">
+          <p class="kicker reveal">03 — RANAH KEDUA</p>
+          <h2 class="reveal" style="--d:.08s">RUPADHATU</h2>
+          <p class="sub reveal" style="--d:.12s">Ranah Rupa</p>
+          <p class="body reveal" style="--d:.18s">
+            Lima teras persegi berpagar langkan. Di sepanjang lorongnya
+            terukir ribuan panel relief — Lalitavistara, Jataka, hingga
+            Gandawyuha — sementara 432 arca Buddha bersemayam di
+            relung-relung terbuka. Peziarah berjalan pradaksina, mengitari
+            candi searah jarum jam, hampir lima kilometer jauhnya.
+          </p>
+          <span class="rule reveal" style="--d:.26s" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="panel right" id="arupadhatu" data-focus="2">
+        <div class="block">
+          <p class="kicker reveal">04 — RANAH KETIGA</p>
+          <h2 class="reveal" style="--d:.08s">ARUPADHATU</h2>
+          <p class="sub reveal" style="--d:.12s">Ranah Tanpa Rupa</p>
+          <p class="body reveal" style="--d:.18s">
+            Tiga pelataran melingkar tanpa relief, tanpa hiasan. Hanya 72
+            stupa berterawang berbentuk lonceng, masing-masing menaungi
+            arca Buddha yang samar terlihat dari celah-celahnya — ambang
+            antara rupa dan ketiadaan.
+          </p>
+          <span class="rule reveal" style="--d:.26s" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="panel" id="stupa" data-focus="3">
+        <div class="block">
+          <p class="kicker reveal">05 — PUNCAK</p>
+          <h2 class="reveal" style="--d:.08s">SANG STUPA INDUK</h2>
+          <p class="body reveal" style="--d:.16s">
+            Di titik tertinggi, stupa raksasa berdiameter hampir sepuluh
+            meter berdiri kosong dan membisu. Kekosongan itulah pesannya:
+            <em>śūnyatā</em> — kesempurnaan tertinggi yang tak lagi
+            membutuhkan bentuk.
+          </p>
+          <span class="rule reveal" style="--d:.24s" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="panel wide" id="angka" data-focus="all">
+        <div class="block-wide">
+          <p class="kicker reveal">06 — DALAM ANGKA</p>
+          <ul class="stats">
+            <li class="reveal" style="--d:.05s"><b>2.672</b><span>PANEL RELIEF</span></li>
+            <li class="reveal" style="--d:.10s"><b>504</b><span>ARCA BUDDHA</span></li>
+            <li class="reveal" style="--d:.15s"><b>72</b><span>STUPA TERAWANG</span></li>
+            <li class="reveal" style="--d:.20s"><b>123<i>m</i></b><span>PANJANG SISI ALAS</span></li>
+            <li class="reveal" style="--d:.25s"><b>35<i>m</i></b><span>TINGGI SAAT INI</span></li>
+            <li class="reveal" style="--d:.30s"><b>±2<i>jt</i></b><span>BLOK BATU ANDESIT</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="panel footer" id="akhir" data-focus="all">
+        <div class="footer-inner">
+          <p class="kicker reveal">07 — PENUTUP</p>
+          <p class="footer-big reveal" style="--d:.08s">NAIK,<br>LALU HENING.</p>
+          <p class="body reveal" style="--d:.16s">
+            Penghormatan digital untuk mahakarya Nusantara.
+            Situs Warisan Dunia UNESCO sejak 1991.
+          </p>
+          <nav class="footer-nav reveal" style="--d:.24s">
+            <a href="#hero" data-hover>KEMBALI KE AWAL ↑</a>
+            <a href="#kamadhatu" data-hover>RANAH</a>
+            <a href="#angka" data-hover>ANGKA</a>
+          </nav>
+          <p class="colophon reveal" style="--d:.3s">
+            © 2026 — DIRANCANG &amp; DIBANGUN DENGAN HTML, CSS, JS MURNI · TANPA PUSTAKA EKSTERNAL
+          </p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+  <div id="spacer" aria-hidden="true"></div>
+
+  <noscript>
+    <style>
+      #smooth{position:static !important;transform:none !important}
+      #preloader,#scene,#spacer{display:none !important}
+      .reveal,.ln i{opacity:1 !important;transform:none !important}
+    </style>
+  </noscript>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
