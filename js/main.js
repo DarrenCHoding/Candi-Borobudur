@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════
-   CANDI BOROBUDUR — mesin pengalaman
+   CANDI BOROBUDUR · mesin pengalaman
    point-cloud 3D prosedural + gulir halus + HUD
    vanilla JS, tanpa pustaka eksternal
    ════════════════════════════════════════════════════════ */
@@ -63,13 +63,13 @@
   function buildTemple() {
     const STEP = 0.42;
 
-    // tier 0 — kaki candi
+    // tier 0: kaki candi
     squareRing(11.0, 0.0, STEP, 0);
     squareRing(11.0, 0.62, STEP, 0);
     squareRing(10.2, 0.62, STEP, 0);
     sprinkleWall(11.0, 0.04, 0.58, 240, 0);
 
-    // tier 1 — lima teras persegi + langkan
+    // tier 1: lima teras persegi + langkan
     const terraces = [
       { a: 9.4, y: 1.15 }, { a: 8.1, y: 1.7 }, { a: 6.8, y: 2.25 },
       { a: 5.5, y: 2.8 }, { a: 4.4, y: 3.35 },
@@ -80,7 +80,7 @@
       sprinkleWall(a, y - 0.5, y - 0.04, 130, 1);
     }
 
-    // tier 2 — pelataran melingkar + stupa terawang
+    // tier 2: pelataran melingkar + stupa terawang
     const plates = [
       { r: 3.9, y: 3.7, stupas: 18 },
       { r: 3.1, y: 4.15, stupas: 13 },
@@ -96,7 +96,7 @@
       }
     }
 
-    // tier 3 — stupa induk
+    // tier 3: stupa induk
     circleRing(1.9, 5.0, 44, 3);
     circleRing(1.6, 5.14, 36, 3, 0.12);
     dome(0, 5.0, 0, 1.35, 12, 3);
@@ -164,6 +164,8 @@
   const emph = [1, 1, 1, 1];
   const emphTarget = [1, 1, 1, 1];
   const secIndexEl = document.getElementById("sec-index");
+  const secTotalEl = document.getElementById("sec-total");
+  secTotalEl.textContent = String(sections.length - 1).padStart(2, "0");
   const progressEl = document.getElementById("progress");
   let activeIdx = -1;
 
